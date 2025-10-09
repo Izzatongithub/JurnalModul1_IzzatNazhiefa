@@ -1,4 +1,6 @@
 public class Peminjam {
+
+    //enkapsulasi
     private String nama;
     private String idPeminjam;
     private String status;
@@ -8,6 +10,7 @@ public class Peminjam {
     private double rewardBunga;
     private double denda;
 
+    //konstruktor
     public Peminjam(String nama, String idPeminjam, String status, double jumlahPinjaman, int lamaPinjaman){
         this.nama = nama;
         this.idPeminjam = idPeminjam;
@@ -16,24 +19,46 @@ public class Peminjam {
         this.lamaPinjaman = lamaPinjaman;
     }
 
+    //method 
+    //hitung angsuran pokok tanpa biaya atmin
     public double hitungAngsuranPokok(){
         return jumlahPinjaman / lamaPinjaman;
     }
 
+    //overloading pake biaya admin
     public double hitungAngsuranPokok(double biayaAdmin){
         return (jumlahPinjaman / lamaPinjaman) + biayaAdmin;
     }
 
+    //hitung bunga
     public double hitungBunga(){
-        return jumlahPinjaman + lamaPinjaman;
+        return bunga;
     }
 
+    //hitung total bayar tepatwaktu
     public double hitungTotalBayar(boolean tepatWaktu){
-         if (tepatWaktu == true) {
-            return hitungAngsuranPokok() * 0.5;
-        }else{
-            return (hitungAngsuranPokok() * 0.2) ;
-        }
+        return getJumlahPinjaman() + hitungBunga();
+    }
+
+    public double hitungReward(){
+        return rewardBunga;
+    }
+
+    public double hitungDenda(){
+        return denda;
+    }
+
+    //getter
+    public String getNama(){
+        return nama;
+    }
+
+    public String getIdPeminjam(){
+        return idPeminjam;
+    }
+
+    public String getStatus(){
+        return status;
     }
 
     public double getJumlahPinjaman(){
@@ -41,7 +66,24 @@ public class Peminjam {
     }
 
     public int getLamaPinjaman(){
-        return lamaPinjaman * 10000;
+        return lamaPinjaman;
+    }
+
+    public double getRewardBunga(){
+        return rewardBunga;
+    }
+
+    public double getDenda(){
+        return denda;
+    }
+
+    //setter
+    protected void setRewardBunga(double rewardBunga){
+        this.rewardBunga = rewardBunga;
+    }
+
+    protected void setDenda(double denda){
+        this.denda = denda;
     }
 
 }
